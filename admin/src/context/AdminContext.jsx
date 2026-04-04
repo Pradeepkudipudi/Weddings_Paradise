@@ -152,7 +152,8 @@ export const AdminContext = createContext();
 
 export const AdminContextProvider = ({ children }) => {
   const [aToken, setATokenState] = useState('');
-  const backendUrl = "https://weddings-paradise.onrender.com";
+ const backendUrl = "https://weddings-paradise.onrender.com" ||  "http://localhost:4000"  ;
+//  const backendUrl = "http://localhost:4000"
   const [venues, setVenues] = useState([]);
  const [bookings,setBookings] = useState([])
 
