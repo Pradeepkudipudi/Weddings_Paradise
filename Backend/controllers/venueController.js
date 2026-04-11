@@ -19,11 +19,13 @@ try {
 
 const venueList = async (req,res)=>{
     try{
-        const venues = await venueModel.find({}).select(['-password','-email'])
+        // const venues = await venueModel.find({}).select(['-password','-email'])
+        const venues = await venueModel.find({});
         res.json({success:true,venues})
     }catch(error){
         console.log(error)
-        res.json({success:false,message:error.message})
+        res.status(500).json({success:false,message:error.message})
+        // res.json({success:false,message:error.message})
     }
 }
 
